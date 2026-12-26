@@ -1,0 +1,6 @@
+add_library(ecw STATIC src/ecw.c src/ecw_voice.c src/ecw_synth.c src/ecw_fx.c)
+target_include_directories(ecw PUBLIC include)
+target_compile_options(ecw PRIVATE ${ECW_WARNINGS})
+if(NOT MSVC)
+    target_link_libraries(ecw PUBLIC m)
+endif()

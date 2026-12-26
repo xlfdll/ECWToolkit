@@ -1,0 +1,30 @@
+# Build output
+build/
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.pdb
+*.ilk
+/ecwtool
+/ecwconvert
+/ecwrender
+*.wav
+*.mid
+
+# Visual Studio
+.vs/
+out/
+
+# Python (re/ tools)
+venv/
+__pycache__/
+
+# Wavetable banks and driver binaries are copyrighted: keep them out of the repository
+*.ecw
+*.ECW
+*.sys
+*.iso
+
+.claude/

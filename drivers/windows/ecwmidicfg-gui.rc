@@ -1,0 +1,74 @@
+// ecwmidicfg-gui: dialog, manifest and version information.
+#include <windows.h>
+#include <commctrl.h>
+#include "ecwmidicfg-gui.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+1 RT_MANIFEST "ecwmidicfg-gui.manifest"
+
+// Drawn by make_icon.py.
+IDI_APP ICON "ecwmidicfg-gui.ico"
+
+IDD_MAIN DIALOGEX 0, 0, 310, 236
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "ECW MIDI Driver Settings"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "Wavetable bank", -1, 7, 4, 296, 86
+    EDITTEXT        IDC_BANK, 14, 16, 196, 12, ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "", IDC_OPEN_FOLDER, 214, 15, 16, 14, BS_ICON
+    PUSHBUTTON      "&Browse...", IDC_BROWSE, 234, 15, 62, 14
+    LTEXT           "", IDC_BANK_SOURCE, 14, 32, 282, 9
+    LTEXT           "", IDC_BANK_INFO, 14, 43, 282, 18
+    PUSHBUTTON      "Copy for &All Users...", IDC_COPY, 14, 67, 102, 15
+    PUSHBUTTON      "Use &Default", IDC_CLEAR, 120, 67, 108, 15
+
+    GROUPBOX        "Effects and output", -1, 7, 94, 296, 56
+    LTEXT           "&Reverb:", -1, 14, 108, 34, 9
+    COMBOBOX        IDC_REVERB, 48, 106, 50, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Chorus:", -1, 110, 108, 34, 9
+    COMBOBOX        IDC_CHORUS, 144, 106, 50, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Latency:", -1, 206, 108, 36, 9
+    EDITTEXT        IDC_LATENCY, 242, 106, 30, 12, ES_NUMBER
+    CONTROL         "", IDC_LATENCY_SPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 272, 106, 10, 12
+    LTEXT           "ms", -1, 284, 108, 14, 9
+    LTEXT           "Changes apply right away, also to music that is already playing.", -1, 14, 128, 282, 9
+    LTEXT           "Latency is the output buffer: lower responds faster, higher is safer from dropouts.", -1, 14, 138, 282, 9
+
+    GROUPBOX        "Driver", -1, 7, 154, 296, 54
+    LTEXT           "", IDC_STATUS, 14, 166, 282, 18
+    PUSHBUTTON      "&Install", IDC_INSTALL, 14, 187, 72, 15
+    PUSHBUTTON      "&Uninstall...", IDC_UNINSTALL, 90, 187, 72, 15
+    PUSHBUTTON      "&Test", IDC_TEST, 224, 187, 72, 15
+
+    PUSHBUTTON      "A&bout", IDC_ABOUT, 7, 215, 60, 15
+    PUSHBUTTON      "R&eset to Defaults", IDC_RESET, 71, 215, 80, 15
+    PUSHBUTTON      "Close", IDCANCEL, 243, 215, 60, 15
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Xlfdll Workstation"
+            VALUE "FileDescription", "Configure the ECW MIDI Driver"
+            VALUE "FileVersion", "1.0"
+            VALUE "InternalName", "ecwmidicfg-gui"
+            VALUE "LegalCopyright", "(C) 2026 Xlfdll Workstation"
+            VALUE "OriginalFilename", "ecwmidicfg-gui.exe"
+            VALUE "ProductName", "ECWToolkit"
+            VALUE "ProductVersion", "1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
